@@ -14,9 +14,9 @@ SITE = "https://farcotoiture.be"          # final domain, no trailing slash
 PHONE_DISPLAY = "+32 488 40 90 68"
 PHONE_TEL = "+32488409068"
 EMAIL = "info@farcotoiture.be"
-LEGAL_NAME = ""                           # e.g. "FARCO SRL" (shown in footer and privacy page)
+LEGAL_NAME = "FARCO SRL"                           # e.g. "FARCO SRL" (shown in footer and privacy page)
 VAT = ""                                  # e.g. "BE 0123.456.789"
-ADDRESS = []                              # e.g. ["Rue Exemple 1", "1000 Bruxelles"]
+ADDRESS = ["Dorpsstraat 34", "3080 Tervuren"]                              # e.g. ["Rue Exemple 1", "1000 Bruxelles"]
 GA_ID = ""                                # Google Analytics 4, e.g. "G-XXXXXXXXXX"
 ADS_ID = ""                               # Google Ads, e.g. "AW-XXXXXXXXXX"
 WEB3FORMS_KEY = "81122673-10e2-42aa-a9be-5cfed705d8c4"                        # https://web3forms.com, empty = form opens the e-mail app
@@ -536,7 +536,7 @@ def privacy_page(lang):
                      if analytics else "<p>Notre site ne dépose aucun cookie de mesure ou de publicité. Il retient seulement, dans votre navigateur, les réglages nécessaires à son fonctionnement.</p>")
         body = f"""
         <p class="lead">Comment nous utilisons et protégeons vos données personnelles.</p>
-        <h2>1. Responsable du traitement</h2><p>{who} (FARCO)<br>TVA : {vat}<br>{addr}<br>E-mail : <a href="mailto:{EMAIL}">{EMAIL}</a></p>
+        <h2>1. Responsable du traitement</h2><p>{who} (FARCO)<br>{"TVA : " + vat + "<br>" if VAT else ""}{addr}<br>E-mail : <a href="mailto:{EMAIL}">{EMAIL}</a></p>
         <h2>2. Données collectées</h2><p>Quand vous nous appelez, nous écrivez ou remplissez le formulaire de devis, nous recevons votre nom, votre numéro de téléphone, votre commune, éventuellement votre adresse e-mail et ce que vous nous dites de votre toiture.</p>
         <h2>3. Utilisation</h2><p>Ces données servent uniquement à répondre à votre demande, à préparer un devis, à organiser les travaux et à assurer le suivi. Le traitement repose sur les démarches précontractuelles faites à votre demande et, ensuite, sur l’exécution du contrat et nos obligations légales.</p>
         <h2>4. Cookies et mesure d’audience</h2>{cookies_p}
@@ -550,7 +550,7 @@ def privacy_page(lang):
                      if analytics else "<p>Onze site plaatst geen meet- of advertentiecookies. Hij bewaart in uw browser alleen de instellingen die nodig zijn om te werken.</p>")
         body = f"""
         <p class="lead">Hoe wij uw persoonsgegevens gebruiken en beschermen.</p>
-        <h2>1. Verwerkingsverantwoordelijke</h2><p>{who} (FARCO)<br>Btw: {vat}<br>{addr}<br>E-mail: <a href="mailto:{EMAIL}">{EMAIL}</a></p>
+        <h2>1. Verwerkingsverantwoordelijke</h2><p>{who} (FARCO)<br>{"Btw: " + vat + "<br>" if VAT else ""}{addr}<br>E-mail: <a href="mailto:{EMAIL}">{EMAIL}</a></p>
         <h2>2. Verzamelde gegevens</h2><p>Wanneer u ons belt, mailt of het offerteformulier invult, ontvangen wij uw naam, telefoonnummer, gemeente, eventueel uw e-mailadres en wat u ons over uw dak vertelt.</p>
         <h2>3. Gebruik</h2><p>Deze gegevens dienen alleen om op uw aanvraag te antwoorden, een offerte op te maken, de werken te plannen en op te volgen. De verwerking steunt op de precontractuele stappen op uw vraag en daarna op de uitvoering van het contract en onze wettelijke verplichtingen.</p>
         <h2>4. Cookies en bezoekersmeting</h2>{cookies_p}
