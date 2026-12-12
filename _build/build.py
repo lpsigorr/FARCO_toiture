@@ -19,7 +19,7 @@ VAT = ""                                  # e.g. "BE 0123.456.789"
 ADDRESS = []                              # e.g. ["Rue Exemple 1", "1000 Bruxelles"]
 GA_ID = ""                                # Google Analytics 4, e.g. "G-XXXXXXXXXX"
 ADS_ID = ""                               # Google Ads, e.g. "AW-XXXXXXXXXX"
-WEB3FORMS_KEY = ""                        # https://web3forms.com, empty = form opens the e-mail app
+WEB3FORMS_KEY = "81122673-10e2-42aa-a9be-5cfed705d8c4"                        # https://web3forms.com, empty = form opens the e-mail app
 ADS_PHONE_CLICK = ADS_EMAIL_CLICK = ADS_FORM_SUBMIT = ""
 BRAND = "FARCO Toiture"
 
