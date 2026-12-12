@@ -20,7 +20,7 @@ Do not edit the generated HTML by hand: the next build overwrites it.
 
 ## Before going live
 
-- Set `SITE` in `_build/build.py` to the real domain, rebuild, and add a `CNAME` file with that domain for GitHub Pages.
+- The domain is set in `SITE` in `_build/build.py`; the build also writes the `CNAME` file GitHub Pages needs.
 - Fill in `LEGAL_NAME`, `VAT` and `ADDRESS` (used in the footer, the privacy policy and Google's structured data).
 - Add a Web3Forms key so the quote form sends e-mails directly (without it, the form opens the visitor's e-mail app).
 - Add the Google Analytics / Google Ads IDs if you use them: the cookie banner and Consent Mode turn on automatically.
