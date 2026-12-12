@@ -7,7 +7,7 @@ Edit the settings below, or the texts in _build/content.py, then run it again.
 Every HTML page, sitemap.xml, robots.txt and assets/js/config.js are rewritten.
 """
 import json, os, posixpath, html, datetime
-from content import FOCAL, PHOTOS, GALLERY_GROUPS, COMMUNES, SERVICES, UI, HOME, WORK_PAGE
+from content import FOCAL, PHOTOS, GALLERY_GROUPS, COMMUNES, SERVICES, UI, HOME, WORK_PAGE, VIDEOS, RESULT
 
 # ------------------------------------------------------------------ settings
 SITE = "https://farcotoiture.be"          # final domain, no trailing slash
@@ -78,6 +78,32 @@ def shot(frm, name, lang, sizes="(max-width: 700px) 100vw, 33vw"):
     cap, alt = PHOTOS[name][lang]
     return (f'<figure class="shot"><button type="button" data-lightbox data-caption="{esc(cap)}" data-full="{rel(frm, f"assets/img/{name}-1600.webp")}">'
             f'{picture(frm, name, alt, sizes, pos=False)}</button><figcaption>{esc(cap)}</figcaption></figure>')
+
+def before_after(frm, lang):
+    r = RESULT[lang]
+    out = []
+    for name, tag in (("demoussage-avant", r["before"]), ("demoussage-apres", r["after"])):
+        cap, alt = PHOTOS[name][lang]
+        out.append(f'<figure class="ba__item"><span class="ba__tag">{tag}</span>'
+                   f'<button type="button" data-lightbox data-caption="{esc(cap)}" data-full="{rel(frm, f"assets/img/{name}-1600.webp")}">'
+                   f'{picture(frm, name, alt, "(max-width: 700px) 50vw, 440px", pos=False)}</button></figure>')
+    return f'<div class="ba">{"".join(out)}</div>'
+
+def clips(frm, lang, files=None):
+    r = RESULT[lang]
+    vids = [v for v in VIDEOS if files is None or v["file"] in files]
+    if files: vids.sort(key=lambda v: files.index(v["file"]))
+    items = []
+    for v in vids:
+        poster = rel(frm, "assets/video/" + v["file"] + "-poster.webp")
+        src = rel(frm, "assets/video/" + v["file"] + ".mp4")
+        items.append(
+            f'<figure class="clip"><div class="clip__frame"><video muted loop playsinline preload="none" '
+            f'poster="{poster}" aria-label="{esc(v[lang])}" width="720" height="1280">'
+            f'<source src="{src}" type="video/mp4"></video>'
+            f'<button class="clip__toggle" type="button" data-play="{r["play"]}" data-pause="{r["pause"]}">{r["play"]}</button></div>'
+            f'<figcaption>{esc(v[lang])}</figcaption></figure>')
+    return f'<div class="clips">{"".join(items)}</div>'
 
 def fill_links(text, frm, lang):
     m = {s["key"]: link(frm, s["key"], lang) for s in SERVICES}
@@ -332,7 +358,7 @@ def home_page(lang):
               {picture(path, s['img'], alt, "(max-width: 760px) 100vw, 40vw", pos=False)}
             </div>
           </li>""")
-    work = ["gouttiere-zinc-descente", "lavage-echelle", "gouttiere-pose-crochets", "corniche", "zinguerie-toit", "lavage-fenetres-toit"]
+    work = ["gouttiere-zinc-descente", "toit-propre-bruxelles", "gouttiere-pose-crochets", "corniche", "zinguerie-toit", "lavage-echelle"]
     points = "".join(f"<li><strong>{esc(a)}</strong><span>{esc(b)}</span></li>" for a, b in h["points"])
     steps = "".join(f"<li><b>0{i+1}</b><h3>{esc(a)}</h3><p>{esc(b)}</p></li>" for i, (a, b) in enumerate(h["steps"]))
     zones = "".join(f"<li>{esc(c)}</li>" for c in COMMUNES[lang])
@@ -362,6 +388,19 @@ def home_page(lang):
         </div>
         <div class="shots">{''.join(shot(path, n, lang) for n in work)}</div>
         <a class="btn btn--light shots__more" href="{link(path, 'work', lang)}">{t['see_all']} →</a>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="result-title">
+      <div class="wrap">
+        <div class="section__head">
+          <div><p class="label label--orange">{RESULT[lang]['ba_label']}</p><h2 class="section-title display" id="result-title">{RESULT[lang]['ba_title']}</h2></div>
+          <p class="section__intro">{RESULT[lang]['ba_intro']}</p>
+        </div>
+        {before_after(path, lang)}
+        <p class="label label--orange" style="margin:72px 0 16px">{RESULT[lang]['video_label']}</p>
+        <h2 class="display" style="font-size:clamp(40px,5vw,76px);margin-bottom:32px">{RESULT[lang]['video_title']}</h2>
+        {clips(path, lang)}
       </div>
     </section>
 
@@ -415,6 +454,11 @@ def service_page(s, lang):
         elif kind == "p": body.append(f"<p>{fill_links(val, path, lang)}</p>")
         else: body.append(f"<{kind}>{esc(val)}</{kind}>")
     photos = ""
+    extra = ""
+    if s.get("ba"):
+        extra += f'<h2>{RESULT[lang]["ba_label"]}</h2><p>{RESULT[lang]["ba_intro"]}</p>{before_after(path, lang)}'
+    if s.get("videos"):
+        extra += f'<h2>{RESULT[lang]["video_label"]}</h2>{clips(path, lang, s["videos"])}'
     if s["photos"]:
         photos = f'<div class="photo-row"><h2 class="display" style="font-size:clamp(36px,4vw,56px);margin-bottom:24px">{t["photos_title"]}</h2><div class="shots">{"".join(shot(path, n, lang, "(max-width: 700px) 100vw, 30vw") for n in s["photos"])}</div></div>'
     others = "".join(f'<li><a href="{link(path, o["key"], lang)}">{esc(o[lang]["name"])}</a></li>' for o in SERVICES if o is not s)
@@ -431,7 +475,7 @@ def service_page(s, lang):
       <div class="wrap">
         <nav class="crumbs" aria-label="Breadcrumb"><a href="{link(path, 'home', lang)}">{t['home']}</a><span aria-hidden="true">/</span><span aria-current="page">{esc(c['name'])}</span></nav>
         <div class="page-grid">
-          <article class="prose">{''.join(body)}{photos}</article>
+          <article class="prose">{''.join(body)}{extra}{photos}</article>
           <aside class="aside-card">
             <h2>{t['aside_title']}</h2>
             <p>{t['aside_text']}</p>
@@ -455,7 +499,10 @@ def work_page(lang):
     path = PAGES[("work", lang)]; w = WORK_PAGE[lang]; t = UI[lang]
     groups = ""
     for g in GALLERY_GROUPS:
-        groups += f'<h2 class="display" style="font-size:clamp(36px,4.4vw,64px);margin:56px 0 24px">{esc(g[lang])}</h2><div class="shots">{"".join(shot(path, n, lang) for n in g["photos"])}</div>'
+        groups += f'<h2 class="display" style="font-size:clamp(36px,4.4vw,64px);margin:56px 0 24px">{esc(g[lang])}</h2>'
+        if g.get("ba"): groups += before_after(path, lang) + '<div style="height:20px"></div>'
+        groups += f'<div class="shots">{"".join(shot(path, n, lang) for n in g["photos"])}</div>'
+        if g.get("videos"): groups += f'<h3 class="label label--orange" style="margin:40px 0 20px">{RESULT[lang]["video_label"]}</h3>' + clips(path, lang)
     lds = [breadcrumb_ld(lang, [(t["home"], abs_url(PAGES[("home", lang)])), (w["h1"], abs_url(path))])]
     kicker = f'{w["h1"]} <span>· {t["area_short"]}</span>'
     out = head(path, lang, "work", w["title"], w["desc"], lds=lds) + header(path, lang, "work")

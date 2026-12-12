@@ -16,6 +16,12 @@ FOCAL = {
     "rive-zinc": "50% 40%",
     "zinguerie-chenal": "50% 50%",
     "zinguerie-toit": "45% 45%",
+    "echelle-faite": "45% 50%",
+    "toit-propre-fenetre": "40% 40%",
+    "toit-propre-solin": "60% 50%",
+    "demoussage-avant": "50% 50%",
+    "demoussage-apres": "50% 50%",
+    "toit-propre-bruxelles": "50% 60%",
 }
 
 PHOTOS = {
@@ -71,13 +77,58 @@ PHOTOS = {
         "fr": ("Corniche et finition métallique", "Corniche sur un mur en briques rouges, avec une finition métallique sur le dessus"),
         "nl": ("Kroonlijst met metalen afwerking", "Kroonlijst op een rode bakstenen muur, met een metalen afwerking bovenop"),
     },
+    "echelle-faite": {
+        "fr": ("Échelle de toit au faîte, avant le nettoyage", "Échelle de toit accrochée au faîte d’une toiture en tuiles couverte de mousse, avec des façades bruxelloises au fond"),
+        "nl": ("Dakladder aan de nok, voor de reiniging", "Dakladder vastgehaakt aan de nok van een bemost pannendak, met Brusselse gevels op de achtergrond"),
+    },
+    "toit-propre-fenetre": {
+        "fr": ("Toiture nettoyée autour de la fenêtre de toit", "Toiture en tuiles rouges propre après nettoyage, avec une fenêtre de toit"),
+        "nl": ("Gereinigd dak rond het dakraam", "Proper rood pannendak na reiniging, met een dakraam"),
+    },
+    "toit-propre-solin": {
+        "fr": ("Tuiles propres le long du solin en zinc", "Toiture en tuiles nettoyée le long d’un mur, avec un solin en zinc"),
+        "nl": ("Propere pannen langs de zinken slab", "Gereinigd pannendak langs een muur, met een zinken loodslab"),
+    },
+    "demoussage-avant": {
+        "fr": ("Avant : tuiles couvertes de mousse", "Tuiles noircies et couvertes de mousse, avant le démoussage"),
+        "nl": ("Voor: pannen vol mos", "Zwartgeworden pannen vol mos, voor het ontmossen"),
+    },
+    "demoussage-apres": {
+        "fr": ("Après : la même toiture démoussée", "La même toiture après le démoussage : les tuiles ont retrouvé leur couleur"),
+        "nl": ("Na: hetzelfde dak ontmost", "Hetzelfde dak na het ontmossen: de pannen hebben hun kleur terug"),
+    },
+    "toit-propre-bruxelles": {
+        "fr": ("Toiture nettoyée, vue sur Bruxelles", "Grande toiture en tuiles rouges propre après nettoyage, avec des maisons bruxelloises en arrière-plan"),
+        "nl": ("Gereinigd dak met zicht op Brussel", "Groot proper rood pannendak na reiniging, met Brusselse huizen op de achtergrond"),
+    },
+}
+
+VIDEOS = [
+    {"file": "nettoyage-faite", "fr": "Nettoyage d’une toiture depuis le faîte, à Bruxelles", "nl": "Een dak reinigen vanaf de nok, in Brussel"},
+    {"file": "demoussage-lance", "fr": "Démoussage : la couleur des tuiles revient", "nl": "Ontmossen: de kleur van de pannen komt terug"},
+    {"file": "couvreur-echelle", "fr": "Lavage d’une toiture en tuiles", "nl": "Reiniging van een pannendak"},
+]
+
+RESULT = {
+    "fr": {"ba_label": "Avant / après", "ba_title": "La différence<br>se voit.",
+           "ba_intro": "Une toiture démoussée et nettoyée à Bruxelles : les mêmes tuiles, avant et après notre passage.",
+           "before": "Avant", "after": "Après",
+           "video_label": "En vidéo", "video_title": "Sur le toit.",
+           "play": "Lecture", "pause": "Pause"},
+    "nl": {"ba_label": "Voor / na", "ba_title": "Het verschil<br>zie je.",
+           "ba_intro": "Een ontmost en gereinigd dak in Brussel: dezelfde pannen, voor en na ons werk.",
+           "before": "Voor", "after": "Na",
+           "video_label": "Op video", "video_title": "Op het dak.",
+           "play": "Afspelen", "pause": "Pauze"},
 }
 
 GALLERY_GROUPS = [
+    {"fr": "Nettoyage et démoussage à Bruxelles", "nl": "Reinigen en ontmossen in Brussel", "ba": True, "videos": True,
+     "photos": ["echelle-faite", "toit-propre-bruxelles", "toit-propre-fenetre", "toit-propre-solin"]},
     {"fr": "Gouttières et zinguerie", "nl": "Dakgoten en zinkwerk",
      "photos": ["gouttiere-pose-crochets", "gouttiere-crochets", "gouttiere-zinc-descente", "rive-zinc",
                 "gouttiere-zinc-finie", "gouttiere-cour", "zinguerie-toit", "zinguerie-chenal"]},
-    {"fr": "Lavage et démoussage", "nl": "Reinigen en ontmossen",
+    {"fr": "Lavage de toitures", "nl": "Daken reinigen",
      "photos": ["lavage-echelle", "lavage-cheminee", "lavage-fenetres-toit", "sur-le-toit"]},
     {"fr": "Corniche", "nl": "Kroonlijst", "photos": ["corniche"]},
 ]
@@ -165,7 +216,8 @@ SERVICES = [
   },
   {
     "key": "entretien", "slug": {"fr": "entretien-toiture", "nl": "dakonderhoud"},
-    "img": "lavage-fenetres-toit", "photos": ["lavage-echelle", "lavage-cheminee", "sur-le-toit"],
+    "img": "toit-propre-bruxelles", "ba": True, "videos": ["demoussage-lance", "nettoyage-faite"],
+    "photos": ["toit-propre-fenetre", "toit-propre-solin", "echelle-faite", "lavage-echelle", "lavage-cheminee", "lavage-fenetres-toit"],
     "fr": {
       "name": "Nettoyage et démoussage",
       "title": "Nettoyage et démoussage de toiture à Bruxelles | FARCO",

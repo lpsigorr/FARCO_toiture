@@ -85,6 +85,31 @@
     shots.forEach(function (b) { b.style.cursor = 'default'; });
   }
 
+  /* ---------- Videos: play muted while on screen, with a pause button.
+     Visitors who prefer reduced motion start paused and press play. ---------- */
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.clip').forEach(function (clip) {
+    var video = clip.querySelector('video');
+    var toggle = clip.querySelector('.clip__toggle');
+    if (!video || !toggle) return;
+    var stoppedByVisitor = reduce;
+    var label = function () { toggle.textContent = video.paused ? toggle.dataset.play : toggle.dataset.pause; };
+    var play = function () { var p = video.play(); if (p && p.catch) p.catch(function () {}); };
+    video.addEventListener('play', label);
+    video.addEventListener('pause', label);
+    toggle.addEventListener('click', function () {
+      if (video.paused) { stoppedByVisitor = false; play(); } else { stoppedByVisitor = true; video.pause(); }
+    });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { if (!stoppedByVisitor) play(); } else { video.pause(); }
+        });
+      }, { threshold: 0.5 }).observe(video);
+    }
+    label();
+  });
+
   /* ---------- Copy the e-mail address ---------- */
   document.querySelectorAll('[data-copy]').forEach(function (btn) {
     var status = btn.closest('dl') ? btn.closest('dl').parentNode.querySelector('.contact__status') : null;
