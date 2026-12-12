@@ -632,7 +632,7 @@ UI = {
 # ------------------------------------------------------------------ home page
 HOME = {
   "fr": {
-    "title": "Couvreur à Bruxelles | Toiture, réparation, zinguerie | FARCO Toiture",
+    "title": "Couvreur à Bruxelles | Toiture, réparation, zinguerie | FARCO",
     "desc": "FARCO, couvreur et toiturier à Bruxelles et environs : fuite et dépannage urgent, réparation, démoussage, corniche, zinguerie, toit plat, isolation et rénovation. Devis gratuit.",
     "kicker": "Couvreur à Bruxelles <span>et environs</span>",
     "display": "Un problème<br>de toiture ?<br><em>On s’en occupe.</em>",

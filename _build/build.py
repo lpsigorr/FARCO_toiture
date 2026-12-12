@@ -21,7 +21,7 @@ GA_ID = ""                                # Google Analytics 4, e.g. "G-XXXXXXXX
 ADS_ID = ""                               # Google Ads, e.g. "AW-XXXXXXXXXX"
 WEB3FORMS_KEY = "81122673-10e2-42aa-a9be-5cfed705d8c4"                        # https://web3forms.com, empty = form opens the e-mail app
 ADS_PHONE_CLICK = ADS_EMAIL_CLICK = ADS_FORM_SUBMIT = ""
-BRAND = "FARCO Toiture"
+BRAND = "FARCO"
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TODAY = datetime.date.today().isoformat()
@@ -531,12 +531,12 @@ def privacy_page(lang):
     addr = "<br>".join(esc(a) for a in ADDRESS) if ADDRESS else ("[adresse à compléter]" if lang == "fr" else "[adres aan te vullen]")
     analytics = bool(GA_ID or ADS_ID)
     if lang == "fr":
-        title, h1 = "Politique de confidentialité | FARCO Toiture", "Politique de confidentialité"
+        title, h1 = "Politique de confidentialité | FARCO", "Politique de confidentialité"
         cookies_p = ("<p>Notre site utilise Google Analytics et Google Ads afin de mesurer sa fréquentation et l’efficacité de nos annonces. Ces cookies ne sont déposés qu’après votre accord. Vous pouvez refuser ou retirer votre consentement à tout moment via le lien « Gérer les cookies » en bas de chaque page.</p>"
                      if analytics else "<p>Notre site ne dépose aucun cookie de mesure ou de publicité. Il retient seulement, dans votre navigateur, les réglages nécessaires à son fonctionnement.</p>")
         body = f"""
         <p class="lead">Comment nous utilisons et protégeons vos données personnelles.</p>
-        <h2>1. Responsable du traitement</h2><p>{who} (FARCO Toiture)<br>TVA : {vat}<br>{addr}<br>E-mail : <a href="mailto:{EMAIL}">{EMAIL}</a></p>
+        <h2>1. Responsable du traitement</h2><p>{who} (FARCO)<br>TVA : {vat}<br>{addr}<br>E-mail : <a href="mailto:{EMAIL}">{EMAIL}</a></p>
         <h2>2. Données collectées</h2><p>Quand vous nous appelez, nous écrivez ou remplissez le formulaire de devis, nous recevons votre nom, votre numéro de téléphone, votre commune, éventuellement votre adresse e-mail et ce que vous nous dites de votre toiture.</p>
         <h2>3. Utilisation</h2><p>Ces données servent uniquement à répondre à votre demande, à préparer un devis, à organiser les travaux et à assurer le suivi. Le traitement repose sur les démarches précontractuelles faites à votre demande et, ensuite, sur l’exécution du contrat et nos obligations légales.</p>
         <h2>4. Cookies et mesure d’audience</h2>{cookies_p}
@@ -545,12 +545,12 @@ def privacy_page(lang):
         <h2>7. Vos droits</h2><p>Conformément au RGPD, vous pouvez demander l’accès, la rectification, l’effacement, la limitation ou la portabilité de vos données, et vous opposer à certains traitements. Écrivez-nous à <a href="mailto:{EMAIL}">{EMAIL}</a>. Vous pouvez aussi introduire une réclamation auprès de l’Autorité de protection des données : <a href="https://www.autoriteprotectiondonnees.be/" rel="noopener">autoriteprotectiondonnees.be</a>.</p>
         <h2>8. Mise à jour</h2><p>Cette politique peut évoluer avec nos services. Dernière mise à jour : {TODAY}.</p>"""
     else:
-        title, h1 = "Privacybeleid | FARCO Toiture", "Privacybeleid"
+        title, h1 = "Privacybeleid | FARCO", "Privacybeleid"
         cookies_p = ("<p>Onze site gebruikt Google Analytics en Google Ads om het bezoek en de doeltreffendheid van onze advertenties te meten. Deze cookies worden pas geplaatst na uw toestemming. U kunt weigeren of uw toestemming op elk moment intrekken via de link « Cookies beheren » onderaan elke pagina.</p>"
                      if analytics else "<p>Onze site plaatst geen meet- of advertentiecookies. Hij bewaart in uw browser alleen de instellingen die nodig zijn om te werken.</p>")
         body = f"""
         <p class="lead">Hoe wij uw persoonsgegevens gebruiken en beschermen.</p>
-        <h2>1. Verwerkingsverantwoordelijke</h2><p>{who} (FARCO Toiture)<br>Btw: {vat}<br>{addr}<br>E-mail: <a href="mailto:{EMAIL}">{EMAIL}</a></p>
+        <h2>1. Verwerkingsverantwoordelijke</h2><p>{who} (FARCO)<br>Btw: {vat}<br>{addr}<br>E-mail: <a href="mailto:{EMAIL}">{EMAIL}</a></p>
         <h2>2. Verzamelde gegevens</h2><p>Wanneer u ons belt, mailt of het offerteformulier invult, ontvangen wij uw naam, telefoonnummer, gemeente, eventueel uw e-mailadres en wat u ons over uw dak vertelt.</p>
         <h2>3. Gebruik</h2><p>Deze gegevens dienen alleen om op uw aanvraag te antwoorden, een offerte op te maken, de werken te plannen en op te volgen. De verwerking steunt op de precontractuele stappen op uw vraag en daarna op de uitvoering van het contract en onze wettelijke verplichtingen.</p>
         <h2>4. Cookies en bezoekersmeting</h2>{cookies_p}
@@ -567,7 +567,7 @@ def not_found():
     path = "404.html"
     body = f"""<!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Page introuvable | FARCO Toiture</title><meta name="robots" content="noindex">
+<title>Page introuvable | FARCO</title><meta name="robots" content="noindex">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/css/style.css"></head>
 <body><main class="plain"><div class="wrap">
 <img src="/assets/img/farco-logo.svg" alt="FARCO" width="615" height="95" style="width:220px;margin-bottom:48px">
