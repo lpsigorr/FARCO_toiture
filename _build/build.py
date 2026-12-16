@@ -15,13 +15,15 @@ PHONE_DISPLAY = "+32 488 40 90 68"
 PHONE_TEL = "+32488409068"
 EMAIL = "info@farcotoiture.be"
 LEGAL_NAME = "FARCO SRL"                           # e.g. "FARCO SRL" (shown in footer and privacy page)
-VAT = ""                                  # e.g. "BE 0123.456.789"
+VAT = "BE 1046.441.938"
+CONSTRUCT_URL = ""                        # construction & renovation site, e.g. "https://farcoconstruct.be"; empty = links hidden
 ADDRESS = ["Dorpsstraat 34", "3080 Tervuren"]                              # e.g. ["Rue Exemple 1", "1000 Bruxelles"]
 GA_ID = ""                                # Google Analytics 4, e.g. "G-XXXXXXXXXX"
 ADS_ID = ""                               # Google Ads, e.g. "AW-XXXXXXXXXX"
 WEB3FORMS_KEY = "81122673-10e2-42aa-a9be-5cfed705d8c4"                        # https://web3forms.com, empty = form opens the e-mail app
 ADS_PHONE_CLICK = ADS_EMAIL_CLICK = ADS_FORM_SUBMIT = ""
 BRAND = "FARCO"
+CONSTRUCT = {"fr": CONSTRUCT_URL + "/", "nl": CONSTRUCT_URL + "/nl/"} if CONSTRUCT_URL else None
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TODAY = datetime.date.today().isoformat()
@@ -144,6 +146,7 @@ def business_ld():
     }
     if LEGAL_NAME: d["legalName"] = LEGAL_NAME
     if VAT: d["vatID"] = VAT
+    if CONSTRUCT: d["sameAs"] = [CONSTRUCT["fr"]]
     if ADDRESS:
         d["address"] = {"@type": "PostalAddress", "streetAddress": ADDRESS[0],
                         "addressLocality": " ".join(ADDRESS[1].split()[1:]) if len(ADDRESS) > 1 else "",
@@ -201,6 +204,7 @@ def header(path, lang, key):
         return f'<div class="lang {cls}" role="group" aria-label="Langue / Taal">{"".join(out)}</div>'
     home = link(path, "home", lang)
     is_work = ' aria-current="page"' if key == "work" else ""
+    construct_nav = f'<a class="nav__link" href="{CONSTRUCT[lang]}">{t["nav"]["construct"]}</a>' if CONSTRUCT else ""
     return f"""
 <body>
   <a class="skip" href="#contenu">{t['skip']}</a>
@@ -212,6 +216,7 @@ def header(path, lang, key):
         <a class="nav__link" href="{link(path, 'work', lang)}"{is_work}>{t['nav']['realisations']}</a>
         <a class="nav__link" href="{link(path, 'home', lang, '#apropos')}">{t['nav']['about']}</a>
         <a class="nav__link" href="#contact">{t['nav']['contact']}</a>
+        {construct_nav}
         {lang_links('lang--menu')}
       </nav>
       <div class="site-header__actions">
@@ -288,6 +293,7 @@ def contact(path, lang):
 def footer(path, lang):
     t = UI[lang]
     services = "".join(f'<li><a href="{link(path, s["key"], lang)}">{esc(s[lang]["name"])}</a></li>' for s in SERVICES)
+    if CONSTRUCT: services += f'<li><a href="{CONSTRUCT[lang]}">{t["construct_name"]} ↗</a></li>'
     legal = esc(LEGAL_NAME or BRAND)
     addr = "".join(f"<li>{esc(a)}</li>" for a in ADDRESS)
     vat = f"<li>TVA / BTW {esc(VAT)}</li>" if VAT else ""
@@ -369,6 +375,19 @@ def home_page(lang):
     steps = "".join(f"<li><b>0{i+1}</b><h3>{esc(a)}</h3><p>{esc(b)}</p></li>" for i, (a, b) in enumerate(h["steps"]))
     zones = "".join(f"<li>{esc(c)}</li>" for c in COMMUNES[lang])
     faq = "".join(f"<details><summary>{esc(q)}</summary><div><p>{fill_links(a, path, lang)}</p></div></details>" for q, a in h["faq"])
+    construct_band = ""
+    if CONSTRUCT:
+        construct_band = f"""<section class="roofband" aria-labelledby="construct-title">
+      <div class="wrap roofband__inner">
+        <img src="{rel(path, 'assets/img/farco-logo.svg')}" alt="FARCO" width="615" height="95" loading="lazy">
+        <div>
+          <h2 class="display" id="construct-title">{t['construct_band']}</h2>
+          <p class="lead">{t['construct_text']}</p>
+        </div>
+        <a class="btn btn--orange" href="{CONSTRUCT[lang]}">{t['construct_cta']} ↗</a>
+      </div>
+    </section>
+"""
     website_ld = {"@context": "https://schema.org", "@type": "WebSite", "@id": SITE + "/#website", "name": BRAND, "url": SITE + "/", "inLanguage": lang}
     out = head(path, lang, "home", h["title"], h["desc"], lds=[business_ld(), website_ld]) + header(path, lang, "home")
     out += '  <main id="contenu">'
@@ -410,6 +429,7 @@ def home_page(lang):
       </div>
     </section>
 
+    {construct_band}
     <section class="section section--orange" id="apropos" aria-labelledby="about-title">
       <div class="wrap about">
         <div>
@@ -468,6 +488,7 @@ def service_page(s, lang):
     if s["photos"]:
         photos = f'<div class="photo-row"><h2 class="display" style="font-size:clamp(36px,4vw,56px);margin-bottom:24px">{t["photos_title"]}</h2><div class="shots">{"".join(shot(path, n, lang, "(max-width: 700px) 100vw, 30vw") for n in s["photos"])}</div></div>'
     others = "".join(f'<li><a href="{link(path, o["key"], lang)}">{esc(o[lang]["name"])}</a></li>' for o in SERVICES if o is not s)
+    if CONSTRUCT: others += f'<li><a href="{CONSTRUCT[lang]}">{t["construct_name"]} ↗</a></li>'
     lds = [{"@context": "https://schema.org", "@type": "Service", "name": c["h1"], "serviceType": c["name"], "description": c["desc"],
             "inLanguage": lang, "url": abs_url(path), "provider": {"@id": SITE + "/#business", "@type": "RoofingContractor", "name": BRAND, "telephone": PHONE_TEL, "url": SITE + "/"},
             "areaServed": {"@type": "City", "name": "Bruxelles" if lang == "fr" else "Brussel"}},

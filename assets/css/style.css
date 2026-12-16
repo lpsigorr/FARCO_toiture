@@ -374,3 +374,11 @@ address { font-style: normal; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+.roofband { background: var(--paper-2); border-top: var(--rule); border-bottom: var(--rule); padding-block: 48px; }
+.roofband__inner { display: flex; flex-wrap: wrap; align-items: center; gap: 24px 48px; }
+.roofband img { width: 220px; height: auto; flex: none; }
+.roofband__inner > div { flex: 1 1 320px; }
+.roofband h2 { font-size: clamp(40px, 4.4vw, 64px); }
+.roofband .lead { margin-top: 10px; }
+@media (max-width: 1180px) and (min-width: 901px) { .nav { gap: 20px; } .nav__link { font-size: 14px; } .site-header__actions .btn__num { display: none; } }
