@@ -2,8 +2,6 @@
 window.FARCO_CONFIG = {
   "email": "info@farcotoiture.be",
   "web3formsKey": "81122673-10e2-42aa-a9be-5cfed705d8c4",
-  "leadsUrl": "https://tcurkhgepxfysqkpaoqv.supabase.co/functions/v1/api/form",
-  "leadsKey": "73f4b78e19c915052893a732",
   "adsPhoneClick": "",
   "adsEmailClick": "",
   "adsFormSubmit": ""
