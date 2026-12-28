@@ -21,6 +21,8 @@ ADDRESS = ["Dorpsstraat 34", "3080 Tervuren"]                              # e.g
 GA_ID = ""                                # Google Analytics 4, e.g. "G-XXXXXXXXXX"
 ADS_ID = ""                               # Google Ads, e.g. "AW-XXXXXXXXXX"
 WEB3FORMS_KEY = "81122673-10e2-42aa-a9be-5cfed705d8c4"                        # https://web3forms.com, empty = form opens the e-mail app
+LEADS_URL = "https://tcurkhgepxfysqkpaoqv.supabase.co/functions/v1/api/form"   # lead system; empty = Web3Forms only
+LEADS_KEY = "73f4b78e19c915052893a732"                   # FARCO's public form key in the lead system (not a secret)
 ADS_PHONE_CLICK = ADS_EMAIL_CLICK = ADS_FORM_SUBMIT = ""
 BRAND = "FARCO"
 CONSTRUCT = {"fr": CONSTRUCT_URL + "/", "nl": CONSTRUCT_URL + "/nl/"} if CONSTRUCT_URL else None
@@ -281,8 +283,13 @@ def contact(path, lang):
             <label class="field">{t['f_town']}<input name="town" type="text" autocomplete="address-level2"></label>
             <label class="field">{t['f_issue']}<select name="issue"><option value="">{t['f_choose']}</option>{issues}</select></label>
           </div>
+          <div class="quote__row">
+            <label class="field">{t['f_email']} <small>({t['f_optional']})</small><input name="email" type="email" autocomplete="email" inputmode="email"></label>
+            <label class="field">{t['f_photos']} <small>({t['f_photos_hint']})</small><input name="photos" type="file" accept="image/*" multiple></label>
+          </div>
           <label class="field">{t['f_message']} <small>({t['f_optional']})</small><textarea name="message" rows="3"></textarea></label>
           <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <input type="hidden" name="ref"><input type="hidden" name="lang" value="{lang}">
           <button class="btn btn--orange quote__submit" type="submit">{t['f_send']} →</button>
           <p class="quote__status" role="status" aria-live="polite"></p>
           <p class="quote__legal">{t['f_legal']} <a href="{link(path, 'privacy', lang)}">{t['privacy']}</a>.</p>
@@ -558,11 +565,11 @@ def privacy_page(lang):
         body = f"""
         <p class="lead">Comment nous utilisons et protégeons vos données personnelles.</p>
         <h2>1. Responsable du traitement</h2><p>{who} (FARCO)<br>{"TVA : " + vat + "<br>" if VAT else ""}{addr}<br>E-mail : <a href="mailto:{EMAIL}">{EMAIL}</a></p>
-        <h2>2. Données collectées</h2><p>Quand vous nous appelez, nous écrivez ou remplissez le formulaire de devis, nous recevons votre nom, votre numéro de téléphone, votre commune, éventuellement votre adresse e-mail et ce que vous nous dites de votre toiture.</p>
-        <h2>3. Utilisation</h2><p>Ces données servent uniquement à répondre à votre demande, à préparer un devis, à organiser les travaux et à assurer le suivi. Le traitement repose sur les démarches précontractuelles faites à votre demande et, ensuite, sur l’exécution du contrat et nos obligations légales.</p>
+        <h2>2. Données collectées</h2><p>Quand vous nous appelez, nous écrivez ou remplissez le formulaire de devis, nous recevons votre nom, votre numéro de téléphone, votre commune, éventuellement votre adresse e-mail, les photos que vous envoyez et ce que vous nous dites de votre toiture.</p>
+        <h2>3. Utilisation</h2><p>Ces données servent uniquement à répondre à votre demande, à préparer un devis, à organiser les travaux et à assurer le suivi. Si vous appelez quand nous ne pouvons pas décrocher, vous recevez un seul SMS avec un lien pour décrire votre demande. Après un devis, nous pouvons vous envoyer au maximum deux rappels. Pour ne plus recevoir de SMS, répondez STOP. Le traitement repose sur les démarches précontractuelles faites à votre demande et, ensuite, sur l’exécution du contrat et nos obligations légales.</p>
         <h2>4. Cookies et mesure d’audience</h2>{cookies_p}
-        <h2>5. Destinataires</h2><p>Seules les personnes autorisées de notre entreprise ont accès à vos données, ainsi que les prestataires techniques nécessaires au site et à l’envoi des formulaires (par exemple le service d’envoi de formulaires Web3Forms). Nous ne vendons jamais vos données.</p>
-        <h2>6. Conservation</h2><p>Nous gardons vos données le temps nécessaire pour traiter votre demande, gérer la relation commerciale et respecter nos obligations légales, notamment comptables.</p>
+        <h2>5. Destinataires</h2><p>Seules les personnes autorisées de notre entreprise ont accès à vos données, ainsi que les prestataires techniques qui traitent les données pour notre compte : Supabase (stockage des demandes, serveurs dans l’Union européenne), Twilio (appels et SMS), Resend (envoi des e-mails) et Web3Forms (formulaire de secours). Certains de ces prestataires sont établis aux États-Unis ; les transferts se font avec les garanties prévues par le RGPD. Nous ne vendons jamais vos données.</p>
+        <h2>6. Conservation</h2><p>Une demande sans suite est effacée après 12 mois, les photos après 6 mois et les messages indésirables après 30 jours. Les dossiers des clients sont gardés 24 mois, et plus longtemps seulement lorsque nos obligations légales, notamment comptables, l’exigent.</p>
         <h2>7. Vos droits</h2><p>Conformément au RGPD, vous pouvez demander l’accès, la rectification, l’effacement, la limitation ou la portabilité de vos données, et vous opposer à certains traitements. Écrivez-nous à <a href="mailto:{EMAIL}">{EMAIL}</a>. Vous pouvez aussi introduire une réclamation auprès de l’Autorité de protection des données : <a href="https://www.autoriteprotectiondonnees.be/" rel="noopener">autoriteprotectiondonnees.be</a>.</p>
         <h2>8. Mise à jour</h2><p>Cette politique peut évoluer avec nos services. Dernière mise à jour : {TODAY}.</p>"""
     else:
@@ -572,11 +579,11 @@ def privacy_page(lang):
         body = f"""
         <p class="lead">Hoe wij uw persoonsgegevens gebruiken en beschermen.</p>
         <h2>1. Verwerkingsverantwoordelijke</h2><p>{who} (FARCO)<br>{"Btw: " + vat + "<br>" if VAT else ""}{addr}<br>E-mail: <a href="mailto:{EMAIL}">{EMAIL}</a></p>
-        <h2>2. Verzamelde gegevens</h2><p>Wanneer u ons belt, mailt of het offerteformulier invult, ontvangen wij uw naam, telefoonnummer, gemeente, eventueel uw e-mailadres en wat u ons over uw dak vertelt.</p>
-        <h2>3. Gebruik</h2><p>Deze gegevens dienen alleen om op uw aanvraag te antwoorden, een offerte op te maken, de werken te plannen en op te volgen. De verwerking steunt op de precontractuele stappen op uw vraag en daarna op de uitvoering van het contract en onze wettelijke verplichtingen.</p>
+        <h2>2. Verzamelde gegevens</h2><p>Wanneer u ons belt, mailt of het offerteformulier invult, ontvangen wij uw naam, telefoonnummer, gemeente, eventueel uw e-mailadres, de foto’s die u stuurt en wat u ons over uw dak vertelt.</p>
+        <h2>3. Gebruik</h2><p>Deze gegevens dienen alleen om op uw aanvraag te antwoorden, een offerte op te maken, de werken te plannen en op te volgen. Als u belt wanneer wij niet kunnen opnemen, krijgt u één sms met een link om uw vraag te beschrijven. Na een offerte sturen wij u hooguit twee herinneringen. Wilt u geen sms meer, antwoord dan STOP. De verwerking steunt op de precontractuele stappen op uw vraag en daarna op de uitvoering van het contract en onze wettelijke verplichtingen.</p>
         <h2>4. Cookies en bezoekersmeting</h2>{cookies_p}
-        <h2>5. Ontvangers</h2><p>Alleen bevoegde personen van ons bedrijf hebben toegang tot uw gegevens, en de technische dienstverleners die nodig zijn voor de site en het versturen van formulieren (bijvoorbeeld de formulierdienst Web3Forms). Wij verkopen uw gegevens nooit.</p>
-        <h2>6. Bewaring</h2><p>Wij bewaren uw gegevens zolang nodig om uw aanvraag te behandelen, de commerciële relatie te beheren en onze wettelijke, onder meer boekhoudkundige, verplichtingen na te komen.</p>
+        <h2>5. Ontvangers</h2><p>Alleen bevoegde personen van ons bedrijf hebben toegang tot uw gegevens, en de technische dienstverleners die de gegevens voor ons verwerken: Supabase (opslag van de aanvragen, servers in de Europese Unie), Twilio (oproepen en sms), Resend (versturen van e-mails) en Web3Forms (reserveformulier). Sommige van deze dienstverleners zijn gevestigd in de Verenigde Staten; de doorgifte gebeurt met de waarborgen die de AVG voorziet. Wij verkopen uw gegevens nooit.</p>
+        <h2>6. Bewaring</h2><p>Een aanvraag zonder vervolg wordt na 12 maanden gewist, foto’s na 6 maanden en ongewenste berichten na 30 dagen. Klantendossiers bewaren wij 24 maanden, en langer alleen wanneer onze wettelijke, onder meer boekhoudkundige, verplichtingen dat vereisen.</p>
         <h2>7. Uw rechten</h2><p>Volgens de AVG kunt u inzage, verbetering, wissing, beperking of overdraagbaarheid van uw gegevens vragen en u tegen bepaalde verwerkingen verzetten. Mail ons op <a href="mailto:{EMAIL}">{EMAIL}</a>. U kunt ook klacht indienen bij de Gegevensbeschermingsautoriteit: <a href="https://www.gegevensbeschermingsautoriteit.be/" rel="noopener">gegevensbeschermingsautoriteit.be</a>.</p>
         <h2>8. Bijwerking</h2><p>Dit beleid kan veranderen met onze diensten. Laatst bijgewerkt: {TODAY}.</p>"""
     out = head(path, lang, "privacy", title, h1, noindex=True) + header(path, lang, "privacy")
@@ -595,6 +602,21 @@ def not_found():
 <h1 class="display">Page introuvable.</h1><p class="lead">Cette page n’existe pas ou a été déplacée. Deze pagina bestaat niet of werd verplaatst.</p>
 <p style="display:flex;flex-wrap:wrap;gap:12px;margin-top:32px"><a class="btn btn--orange" href="/">Accueil (FR)</a><a class="btn" href="/nl/">Home (NL)</a><a class="btn" href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a></p>
 </div></main></body></html>
+"""
+    return path, body
+
+def short_link_page():
+    """/d/: the link in the missed-call SMS. Opens the quote form in the visitor's language and keeps the request number (?r=)."""
+    path = "d/index.html"
+    body = """<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FARCO</title><meta name="robots" content="noindex">
+<script>(function () {
+  var m = /[?&]r=([A-Fa-f0-9]{6})(?:&|$)/.exec(location.search);
+  var lang = ((navigator.languages && navigator.languages[0]) || navigator.language || "").toLowerCase();
+  location.replace((lang.indexOf("nl") === 0 ? "/nl/" : "/") + (m ? "?r=" + m[1].toUpperCase() : "") + "#contact");
+})();</script></head>
+<body style="font:16px system-ui,sans-serif;padding:24px"><p><a href="/#contact">Demande de devis (FR)</a> · <a href="/nl/#contact">Offerte aanvragen (NL)</a></p></body></html>
 """
     return path, body
 
@@ -618,16 +640,16 @@ def write(rel_path, text):
 
 def main():
     write("assets/js/config.js", "/* Generated by _build/build.py: change the settings there and rebuild. */\nwindow.FARCO_CONFIG = " + json.dumps({
-        "email": EMAIL, "web3formsKey": WEB3FORMS_KEY, "adsPhoneClick": ADS_PHONE_CLICK,
+        "email": EMAIL, "web3formsKey": WEB3FORMS_KEY, "leadsUrl": LEADS_URL, "leadsKey": LEADS_KEY, "adsPhoneClick": ADS_PHONE_CLICK,
         "adsEmailClick": ADS_EMAIL_CLICK, "adsFormSubmit": ADS_FORM_SUBMIT}, indent=2) + ";\n")
-    out = [home_page("fr"), home_page("nl"), work_page("fr"), work_page("nl"), privacy_page("fr"), privacy_page("nl"), not_found()]
+    out = [home_page("fr"), home_page("nl"), work_page("fr"), work_page("nl"), privacy_page("fr"), privacy_page("nl"), not_found(), short_link_page()]
     out += [service_page(s, lg) for s in SERVICES for lg in ("fr", "nl")]
     for p, txt in out: write(p, txt)
     write("sitemap.xml", sitemap())
     write("CNAME", SITE.split("://", 1)[1] + "\n")
     write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
     write("assets/js/config.js", "/* Generated by _build/build.py: change the settings there and rebuild. */\nwindow.FARCO_CONFIG = " + json.dumps({
-        "email": EMAIL, "web3formsKey": WEB3FORMS_KEY, "adsPhoneClick": ADS_PHONE_CLICK,
+        "email": EMAIL, "web3formsKey": WEB3FORMS_KEY, "leadsUrl": LEADS_URL, "leadsKey": LEADS_KEY, "adsPhoneClick": ADS_PHONE_CLICK,
         "adsEmailClick": ADS_EMAIL_CLICK, "adsFormSubmit": ADS_FORM_SUBMIT}, indent=2) + ";\n")
     print(f"{len(out)} pages written to {ROOT}")
 

@@ -26,7 +26,7 @@
   <link rel="icon" href="../assets/img/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
   <link rel="preload" href="../assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/css/style.css?v=72d99164">
+  <link rel="stylesheet" href="../assets/css/style.css?v=d925dc7a">
 </head>
 <body>
   <a class="skip" href="#contenu">Aller au contenu</a>
@@ -52,13 +52,13 @@
     <section class="plain"><div class="wrap prose"><h1 class="display">Politique de confidentialité</h1>
         <p class="lead">Comment nous utilisons et protégeons vos données personnelles.</p>
         <h2>1. Responsable du traitement</h2><p>FARCO SRL (FARCO)<br>TVA : BE 1046.441.938<br>Dorpsstraat 34<br>3080 Tervuren<br>E-mail : <a href="mailto:info@farcotoiture.be">info@farcotoiture.be</a></p>
-        <h2>2. Données collectées</h2><p>Quand vous nous appelez, nous écrivez ou remplissez le formulaire de devis, nous recevons votre nom, votre numéro de téléphone, votre commune, éventuellement votre adresse e-mail et ce que vous nous dites de votre toiture.</p>
-        <h2>3. Utilisation</h2><p>Ces données servent uniquement à répondre à votre demande, à préparer un devis, à organiser les travaux et à assurer le suivi. Le traitement repose sur les démarches précontractuelles faites à votre demande et, ensuite, sur l’exécution du contrat et nos obligations légales.</p>
+        <h2>2. Données collectées</h2><p>Quand vous nous appelez, nous écrivez ou remplissez le formulaire de devis, nous recevons votre nom, votre numéro de téléphone, votre commune, éventuellement votre adresse e-mail, les photos que vous envoyez et ce que vous nous dites de votre toiture.</p>
+        <h2>3. Utilisation</h2><p>Ces données servent uniquement à répondre à votre demande, à préparer un devis, à organiser les travaux et à assurer le suivi. Si vous appelez quand nous ne pouvons pas décrocher, vous recevez un seul SMS avec un lien pour décrire votre demande. Après un devis, nous pouvons vous envoyer au maximum deux rappels. Pour ne plus recevoir de SMS, répondez STOP. Le traitement repose sur les démarches précontractuelles faites à votre demande et, ensuite, sur l’exécution du contrat et nos obligations légales.</p>
         <h2>4. Cookies et mesure d’audience</h2><p>Notre site ne dépose aucun cookie de mesure ou de publicité. Il retient seulement, dans votre navigateur, les réglages nécessaires à son fonctionnement.</p>
-        <h2>5. Destinataires</h2><p>Seules les personnes autorisées de notre entreprise ont accès à vos données, ainsi que les prestataires techniques nécessaires au site et à l’envoi des formulaires (par exemple le service d’envoi de formulaires Web3Forms). Nous ne vendons jamais vos données.</p>
-        <h2>6. Conservation</h2><p>Nous gardons vos données le temps nécessaire pour traiter votre demande, gérer la relation commerciale et respecter nos obligations légales, notamment comptables.</p>
+        <h2>5. Destinataires</h2><p>Seules les personnes autorisées de notre entreprise ont accès à vos données, ainsi que les prestataires techniques qui traitent les données pour notre compte : Supabase (stockage des demandes, serveurs dans l’Union européenne), Twilio (appels et SMS), Resend (envoi des e-mails) et Web3Forms (formulaire de secours). Certains de ces prestataires sont établis aux États-Unis ; les transferts se font avec les garanties prévues par le RGPD. Nous ne vendons jamais vos données.</p>
+        <h2>6. Conservation</h2><p>Une demande sans suite est effacée après 12 mois, les photos après 6 mois et les messages indésirables après 30 jours. Les dossiers des clients sont gardés 24 mois, et plus longtemps seulement lorsque nos obligations légales, notamment comptables, l’exigent.</p>
         <h2>7. Vos droits</h2><p>Conformément au RGPD, vous pouvez demander l’accès, la rectification, l’effacement, la limitation ou la portabilité de vos données, et vous opposer à certains traitements. Écrivez-nous à <a href="mailto:info@farcotoiture.be">info@farcotoiture.be</a>. Vous pouvez aussi introduire une réclamation auprès de l’Autorité de protection des données : <a href="https://www.autoriteprotectiondonnees.be/" rel="noopener">autoriteprotectiondonnees.be</a>.</p>
-        <h2>8. Mise à jour</h2><p>Cette politique peut évoluer avec nos services. Dernière mise à jour : 2026-12-16.</p>
+        <h2>8. Mise à jour</h2><p>Cette politique peut évoluer avec nos services. Dernière mise à jour : 2026-12-28.</p>
     </div></section>
     <section class="section section--ink" id="contact" aria-labelledby="contact-title">
       <div class="wrap contact">
@@ -86,8 +86,13 @@
             <label class="field">Commune<input name="town" type="text" autocomplete="address-level2"></label>
             <label class="field">Votre souci<select name="issue"><option value="">Choisir…</option><option>Dépannage urgent</option><option>Nettoyage et démoussage</option><option>Réparation de toiture</option><option>Corniche</option><option>Zinguerie et toit plat</option><option>Rénovation et construction</option><option>Isolation de toiture</option><option>Autre</option></select></label>
           </div>
+          <div class="quote__row">
+            <label class="field">E-mail <small>(facultatif)</small><input name="email" type="email" autocomplete="email" inputmode="email"></label>
+            <label class="field">Photos du problème <small>(max. 5, facultatif)</small><input name="photos" type="file" accept="image/*" multiple></label>
+          </div>
           <label class="field">Message <small>(facultatif)</small><textarea name="message" rows="3"></textarea></label>
           <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <input type="hidden" name="ref"><input type="hidden" name="lang" value="fr">
           <button class="btn btn--orange quote__submit" type="submit">Envoyer ma demande →</button>
           <p class="quote__status" role="status" aria-live="polite"></p>
           <p class="quote__legal">Nous utilisons ces données uniquement pour répondre à votre demande. <a href="politique-confidentialite.html">Politique de confidentialité</a>.</p>
@@ -120,7 +125,7 @@
     </div></figure>
   </dialog>
 
-  <script src="../assets/js/config.js?v=87ceed41"></script>
-  <script src="../assets/js/main.js?v=a0745d63" defer></script>
+  <script src="../assets/js/config.js?v=804bce2a"></script>
+  <script src="../assets/js/main.js?v=799ae809" defer></script>
 </body>
 </html>

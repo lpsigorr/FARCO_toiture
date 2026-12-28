@@ -173,11 +173,44 @@
   });
 
   /* ---------- Quote form ----------
-     With a Web3Forms key in config.js the request is e-mailed directly.
-     Without one, the visitor's e-mail app opens with everything filled in. */
+     Requests go to FARCO's lead system (leadsUrl in config.js): instant reply,
+     alert to the owner, follow-up. If it can't be reached, Web3Forms e-mails the
+     request instead. With neither, the visitor's e-mail app opens, filled in. */
+  var refMatch = /[?&]r=([A-Fa-f0-9]{6})(?:&|$)/.exec(location.search);
+
+  /* Phone photos are often 3 to 8 MB: send them at 1600 px, which is plenty to judge a roof. */
+  function shrink(file) {
+    if (!/^image\/(jpeg|png|webp)$/.test(file.type) || file.size < 600000 || !window.createImageBitmap) return Promise.resolve(file);
+    return createImageBitmap(file).then(function (bmp) {
+      var s = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+      var c = document.createElement('canvas');
+      c.width = Math.round(bmp.width * s); c.height = Math.round(bmp.height * s);
+      c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+      return new Promise(function (resolve) {
+        c.toBlob(function (b) {
+          resolve(b ? new File([b], file.name.replace(/\.[^.]+$/, '') + '.jpg', { type: 'image/jpeg' }) : file);
+        }, 'image/jpeg', 0.82);
+      });
+    }).catch(function () { return file; });
+  }
+
+  function payload(form) {
+    var data = new FormData(form);
+    var input = form.querySelector('input[name="photos"]');
+    var files = input && input.files ? Array.prototype.slice.call(input.files, 0, 5) : [];
+    data.delete('photos');
+    return Promise.all(files.map(shrink)).then(function (list) {
+      list.forEach(function (f) { data.append('photos', f, f.name); });
+      return data;
+    });
+  }
+
   document.querySelectorAll('[data-quote-form]').forEach(function (form) {
     var status = form.querySelector('.quote__status');
     var button = form.querySelector('.quote__submit');
+    var ref = form.querySelector('input[name="ref"]');
+    if (refMatch && ref) ref.value = refMatch[1].toUpperCase();
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (form.botcheck && form.botcheck.checked) return;
@@ -193,8 +226,9 @@
           }
         }
       };
+      var useLeads = !!(CFG.leadsUrl && CFG.leadsKey);
 
-      if (!CFG.web3formsKey) {
+      if (!useLeads && !CFG.web3formsKey) {
         var lines = [
           form.dataset.lName + ': ' + form.name.value,
           form.dataset.lPhone + ': ' + form.phone.value,
@@ -210,16 +244,33 @@
         return;
       }
 
+      var viaLeads = function () {
+        return payload(form).then(function (data) {
+          data.append('key', CFG.leadsKey);
+          data.append('page', location.pathname);
+          if (/[?&]test=1(?:&|$)/.test(location.search)) data.append('test', '1');
+          return fetch(CFG.leadsUrl, { method: 'POST', body: data });
+        }).then(function (r) {
+          if (!r.ok) throw new Error('lead system ' + r.status);
+          return r.json();
+        });
+      };
+      var viaWeb3 = function () {
+        if (!CFG.web3formsKey) return Promise.reject(new Error('no backup'));
+        var data = new FormData(form);
+        ['photos', 'ref', 'lang'].forEach(function (k) { data.delete(k); });
+        data.append('access_key', CFG.web3formsKey);
+        data.append('subject', form.dataset.subject);
+        data.append('from_name', 'Site FARCO Toiture');
+        return fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { Accept: 'application/json' }, body: data })
+          .then(function (r) { return r.json(); })
+          .then(function (d) { if (!d.success) throw new Error(d.message || 'send failed'); });
+      };
+
       button.disabled = true;
       status.textContent = form.dataset.sending;
-      var data = new FormData(form);
-      data.append('access_key', CFG.web3formsKey);
-      data.append('subject', form.dataset.subject);
-      data.append('from_name', 'Site FARCO Toiture');
-      fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { Accept: 'application/json' }, body: data })
-        .then(function (r) { return r.json(); })
-        .then(function (d) {
-          if (!d.success) throw new Error(d.message || 'send failed');
+      (useLeads ? viaLeads().catch(viaWeb3) : viaWeb3())
+        .then(function () {
           form.reset();
           status.textContent = form.dataset.success;
           lead();

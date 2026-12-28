@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FARCO</title><meta name="robots" content="noindex">
+<script>(function () {
+  var m = /[?&]r=([A-Fa-f0-9]{6})(?:&|$)/.exec(location.search);
+  var lang = ((navigator.languages && navigator.languages[0]) || navigator.language || "").toLowerCase();
+  location.replace((lang.indexOf("nl") === 0 ? "/nl/" : "/") + (m ? "?r=" + m[1].toUpperCase() : "") + "#contact");
+})();</script></head>
+<body style="font:16px system-ui,sans-serif;padding:24px"><p><a href="/#contact">Demande de devis (FR)</a> · <a href="/nl/#contact">Offerte aanvragen (NL)</a></p></body></html>

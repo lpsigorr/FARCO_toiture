@@ -26,7 +26,7 @@
   <link rel="icon" href="../assets/img/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
   <link rel="preload" href="../assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/css/style.css?v=72d99164">
+  <link rel="stylesheet" href="../assets/css/style.css?v=d925dc7a">
 </head>
 <body>
   <a class="skip" href="#contenu">Naar de inhoud</a>
@@ -52,13 +52,13 @@
     <section class="plain"><div class="wrap prose"><h1 class="display">Privacybeleid</h1>
         <p class="lead">Hoe wij uw persoonsgegevens gebruiken en beschermen.</p>
         <h2>1. Verwerkingsverantwoordelijke</h2><p>FARCO SRL (FARCO)<br>Btw: BE 1046.441.938<br>Dorpsstraat 34<br>3080 Tervuren<br>E-mail: <a href="mailto:info@farcotoiture.be">info@farcotoiture.be</a></p>
-        <h2>2. Verzamelde gegevens</h2><p>Wanneer u ons belt, mailt of het offerteformulier invult, ontvangen wij uw naam, telefoonnummer, gemeente, eventueel uw e-mailadres en wat u ons over uw dak vertelt.</p>
-        <h2>3. Gebruik</h2><p>Deze gegevens dienen alleen om op uw aanvraag te antwoorden, een offerte op te maken, de werken te plannen en op te volgen. De verwerking steunt op de precontractuele stappen op uw vraag en daarna op de uitvoering van het contract en onze wettelijke verplichtingen.</p>
+        <h2>2. Verzamelde gegevens</h2><p>Wanneer u ons belt, mailt of het offerteformulier invult, ontvangen wij uw naam, telefoonnummer, gemeente, eventueel uw e-mailadres, de foto’s die u stuurt en wat u ons over uw dak vertelt.</p>
+        <h2>3. Gebruik</h2><p>Deze gegevens dienen alleen om op uw aanvraag te antwoorden, een offerte op te maken, de werken te plannen en op te volgen. Als u belt wanneer wij niet kunnen opnemen, krijgt u één sms met een link om uw vraag te beschrijven. Na een offerte sturen wij u hooguit twee herinneringen. Wilt u geen sms meer, antwoord dan STOP. De verwerking steunt op de precontractuele stappen op uw vraag en daarna op de uitvoering van het contract en onze wettelijke verplichtingen.</p>
         <h2>4. Cookies en bezoekersmeting</h2><p>Onze site plaatst geen meet- of advertentiecookies. Hij bewaart in uw browser alleen de instellingen die nodig zijn om te werken.</p>
-        <h2>5. Ontvangers</h2><p>Alleen bevoegde personen van ons bedrijf hebben toegang tot uw gegevens, en de technische dienstverleners die nodig zijn voor de site en het versturen van formulieren (bijvoorbeeld de formulierdienst Web3Forms). Wij verkopen uw gegevens nooit.</p>
-        <h2>6. Bewaring</h2><p>Wij bewaren uw gegevens zolang nodig om uw aanvraag te behandelen, de commerciële relatie te beheren en onze wettelijke, onder meer boekhoudkundige, verplichtingen na te komen.</p>
+        <h2>5. Ontvangers</h2><p>Alleen bevoegde personen van ons bedrijf hebben toegang tot uw gegevens, en de technische dienstverleners die de gegevens voor ons verwerken: Supabase (opslag van de aanvragen, servers in de Europese Unie), Twilio (oproepen en sms), Resend (versturen van e-mails) en Web3Forms (reserveformulier). Sommige van deze dienstverleners zijn gevestigd in de Verenigde Staten; de doorgifte gebeurt met de waarborgen die de AVG voorziet. Wij verkopen uw gegevens nooit.</p>
+        <h2>6. Bewaring</h2><p>Een aanvraag zonder vervolg wordt na 12 maanden gewist, foto’s na 6 maanden en ongewenste berichten na 30 dagen. Klantendossiers bewaren wij 24 maanden, en langer alleen wanneer onze wettelijke, onder meer boekhoudkundige, verplichtingen dat vereisen.</p>
         <h2>7. Uw rechten</h2><p>Volgens de AVG kunt u inzage, verbetering, wissing, beperking of overdraagbaarheid van uw gegevens vragen en u tegen bepaalde verwerkingen verzetten. Mail ons op <a href="mailto:info@farcotoiture.be">info@farcotoiture.be</a>. U kunt ook klacht indienen bij de Gegevensbeschermingsautoriteit: <a href="https://www.gegevensbeschermingsautoriteit.be/" rel="noopener">gegevensbeschermingsautoriteit.be</a>.</p>
-        <h2>8. Bijwerking</h2><p>Dit beleid kan veranderen met onze diensten. Laatst bijgewerkt: 2026-12-16.</p>
+        <h2>8. Bijwerking</h2><p>Dit beleid kan veranderen met onze diensten. Laatst bijgewerkt: 2026-12-28.</p>
     </div></section>
     <section class="section section--ink" id="contact" aria-labelledby="contact-title">
       <div class="wrap contact">
@@ -86,8 +86,13 @@
             <label class="field">Gemeente<input name="town" type="text" autocomplete="address-level2"></label>
             <label class="field">Uw probleem<select name="issue"><option value="">Kiezen…</option><option>Spoedherstelling</option><option>Reinigen en ontmossen</option><option>Dakherstelling</option><option>Kroonlijst</option><option>Zinkwerk en plat dak</option><option>Renovatie en nieuwbouw</option><option>Dakisolatie</option><option>Andere</option></select></label>
           </div>
+          <div class="quote__row">
+            <label class="field">E-mail <small>(optioneel)</small><input name="email" type="email" autocomplete="email" inputmode="email"></label>
+            <label class="field">Foto’s van het probleem <small>(max. 5, optioneel)</small><input name="photos" type="file" accept="image/*" multiple></label>
+          </div>
           <label class="field">Bericht <small>(optioneel)</small><textarea name="message" rows="3"></textarea></label>
           <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <input type="hidden" name="ref"><input type="hidden" name="lang" value="nl">
           <button class="btn btn--orange quote__submit" type="submit">Aanvraag versturen →</button>
           <p class="quote__status" role="status" aria-live="polite"></p>
           <p class="quote__legal">Wij gebruiken deze gegevens alleen om op uw aanvraag te antwoorden. <a href="privacybeleid.html">Privacybeleid</a>.</p>
@@ -120,7 +125,7 @@
     </div></figure>
   </dialog>
 
-  <script src="../assets/js/config.js?v=87ceed41"></script>
-  <script src="../assets/js/main.js?v=a0745d63" defer></script>
+  <script src="../assets/js/config.js?v=804bce2a"></script>
+  <script src="../assets/js/main.js?v=799ae809" defer></script>
 </body>
 </html>
